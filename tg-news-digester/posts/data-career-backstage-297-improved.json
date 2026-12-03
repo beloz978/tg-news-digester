@@ -1,0 +1,15 @@
+{
+  "id": "data-career-backstage-297-improved",
+  "as_of": "2026-11-24",
+  "source_post": "https://t.me/data_career_backstage/297",
+  "primary_source": "Editorial rewrite of the channel owner's post",
+  "sources": [
+    {
+      "url": "https://t.me/data_career_backstage/297",
+      "note": "Original post and context"
+    }
+  ],
+  "messages": [
+    "Переформулирую вопрос из <a href=\"https://t.me/data_career_backstage/297\">предыдущего поста</a>.\n\nИщу удалённую работу Data Engineer с возможностью работать из любой страны. Хочу также находить роли на стыке data engineering и AI/agentic workflows. Пока такие вакансии попадаются редко.\n\nКоллеги, поделитесь опытом:\n• Где вы ищете вакансии, кроме LinkedIn?\n• Какие запросы и фильтры помогают находить позиции с worldwide remote, а не только удалёнку в конкретном регионе?\n• Автоматизируете ли вы поиск новых вакансий? Чем пользуетесь?\n• Что помогает получать ответы и проходить интервью?\n\nБуду благодарен за конкретные сайты, поисковые запросы, инструменты и личные наблюдения — особенно за свежие примеры из data engineering."
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "name": "test-channel",
+  "chat_id_env": "TG_TEST_CHANNEL_ID"
+}

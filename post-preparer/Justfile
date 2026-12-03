@@ -1,0 +1,6 @@
+# Проверить черновики drafts/<тема>/vN.md на лимиты Telegram (config/config.yaml#tg_post)
+check-post +files:
+    python3 scripts/tg_post_check.py {{files}}
+
+test:
+    python3 -m pytest -q tests

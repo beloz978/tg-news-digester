@@ -1,0 +1,7 @@
+# Telegram-пост: лимиты и разметка черновиков drafts/<дата-тема>/vN.md
+tg_post:
+  max_chars: 4096            # лимит текстового сообщения Telegram (UTF-16 code units)
+  comment_max_chars: 4096
+  section_separator: "---"   # пост = текст между 1-м и 2-м разделителем
+  comment_heading: "## Первый комментарий"
+  draft_path_regex: "drafts/[^/]+/v\\d+\\.md$"

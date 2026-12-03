@@ -1,1 +1,55 @@
 # tg-news-digester
+
+Полная творческая переработка поста №297 и редакционный цикл с YAML-прекэшем:
+
+```sh
+make preview-creative   # предпросмотр текущего текста
+make run                # отправка принятого текста в тестовый канал
+make review-browser     # http://127.0.0.1:8765: превью, инструкции, ручные и AI-правки
+make review-terminal    # интерактивный диалог в терминале
+make review-chat        # текущий текст и контекст для доработки прямо в чате Codex
+make preview-creative   # только показать текущий пост из YAML
+make export-reviewed    # экспорт принятой версии и preview publisher; без отправки
+```
+
+Все режимы читают и записывают
+[`data-career-backstage-297-review.yaml`](tg-news-digester/posts/data-career-backstage-297-review.yaml).
+Нужен PyYAML; автоматические AI-правки используют авторизованный Codex CLI.
+Установка, команды и схема прекэша: [редакционный пайплайн](docs/editorial-review.md).
+
+Для отправки принятого черновика в тестовый канал укажите в окружении
+`TG_BOT_TOKEN` и числовой `TG_TEST_CHANNEL_ID` вида `-100…`, затем выполните
+`make run`. Бот должен состоять в канале и иметь право публиковать.
+Ссылка-приглашение не является идентификатором чата Bot API. Токен не вводите в командную строку и не
+сохраняйте в настройках. `make run` выполняет реальную отправку; повторный запуск
+создаст ещё один пост. Предварительно проверьте ID канала и текст.
+
+Текст из `send-data-career-comeback.py` выделен в самостоятельный файл
+[`data-career-comeback.json`](tg-news-digester/posts/data-career-comeback.json).
+Посмотреть его можно через `make preview BUNDLE=tg-news-digester/posts/data-career-comeback.json`.
+
+Use the root `Makefile` for common local operations. Run `make` or `make help` to
+list targets. `make test` runs the offline reader, publisher, and draft checker
+suites. `make preview` validates and displays the default release without sending.
+
+Examples:
+
+```sh
+make read
+make read-json POST_URL=https://t.me/data_career_backstage/297
+make check-post FILE=post-preparer/drafts/2026-10-28-genai-code-vs-oss/v2.md
+make preview BUNDLE=tg-news-digester/posts/dbt-v2-2026-10-27.json
+```
+
+`make send` is the explicit publishing operation and requires the publisher's
+Telegram environment configuration. It sends messages externally.
+
+For a prepared bundle intended for `@data_career_backstage`, use
+`make preview-data-career CHANNEL_BUNDLE=path/to/post.json` first, then
+`make post-data-career CHANNEL_BUNDLE=path/to/post.json` to send it with the token for
+`@ahmadruit_bot` stored as `TG_BOT_TOKEN` in the ignored `tg-news-digester/.env`.
+The post target always selects `@data_career_backstage`; it does not create or edit the post text.
+Review the preview before sending. A repeated send creates another channel post.
+The prepared post based on message 297 can be previewed with `make preview-improved`;
+`make post-improved` sends that reviewed bundle using the default file
+`tg-news-digester/posts/data-career-backstage-297-improved.json`.

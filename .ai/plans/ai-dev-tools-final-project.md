@@ -9,6 +9,17 @@ author: Nikolay Krupiy
 
 # AI Dev Tools Zoomcamp final project — tg-news-digester
 
+> **Status note (2026-11-24):** This is a proposal for a full-stack course project,
+> not a description of the current repository. The audited checkout currently has
+> a Markdown draft checker and a separate JSON Telegram publisher. Automated
+> ingestion, FastAPI/Postgres, LLM summarisation, web UI, observability, deployment,
+> and on-call automation are not implemented. See `../TODO.md` and `../../docs/`.
+
+> **Scope adjustment:** Build the public single-post `tg-message-reader` first as a
+> small manual source collection tool. Its implementation prompt is
+> `../../docs/tg-message-reader-prompt.md`. Keep Telegram Archive as a later local
+> source adapter; do not treat the reader as the full ingestion pipeline.
+
 ## Context
 
 Spec: https://github.com/DataTalksClub/ai-dev-tools-zoomcamp/tree/main/project (only `README.md`).
