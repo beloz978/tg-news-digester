@@ -122,8 +122,12 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(409, {"error": str(exc)})
 
 
-def serve(cache, port):
+def serve(cache, port, open_browser=False):
     cache.read()
     with ReviewServer(cache, port) as server:
         print(f"Редактор: {server.origin}\nYAML-прекэш: {cache.path}\nCtrl+C — остановить.", flush=True)
+        if open_browser:
+            import webbrowser
+            if not webbrowser.open(server.origin):
+                print("Не удалось открыть браузер автоматически; откройте адрес выше вручную.", flush=True)
         server.serve_forever()

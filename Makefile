@@ -33,8 +33,8 @@ review-terminal: ## Interactive terminal preview and AI revisions
 review-chat: ## Read current YAML text, source, pending instructions and digest for Codex chat
 	$(PYTHON) tg-news-digester/review.py --cache "$(REVIEW_CACHE)" show --json
 
-preview-creative: ## Read the full creative rewrite from YAML without generation or sending
-	$(PYTHON) tg-news-digester/review.py --cache "$(REVIEW_CACHE)" show
+preview-creative: ## Open Telegram-style browser preview and editor (never sends)
+	$(PYTHON) tg-news-digester/review.py --cache "$(REVIEW_CACHE)" serve --port "$(REVIEW_PORT)" --open-browser
 
 export-reviewed: ## Export only the accepted current YAML version and validate publisher handoff
 	$(PYTHON) tg-news-digester/review.py --cache "$(REVIEW_CACHE)" export --output "$(REVIEW_EXPORT)"

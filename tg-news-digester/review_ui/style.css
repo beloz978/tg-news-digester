@@ -7,8 +7,9 @@ h1 { font-family: Georgia, serif; font-size: clamp(34px, 5vw, 52px); font-weight
 header p { color: #5b6b62; }
 main { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 36px; align-items: start; }
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-.post { background: #fff; border: 1px solid #dce1d8; border-radius: 18px 18px 18px 4px; padding: 28px; margin-bottom: 20px; box-shadow: 0 4px 18px #23362f06; }
-.post-body { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.65; }
+.post { background: #fff; border: 1px solid #dce1d8; border-radius: 12px 12px 12px 4px; padding: 14px 17px; margin-bottom: 20px; box-shadow: 0 2px 5px #23362f14; max-width: 560px; }
+.post-body { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.4; color: #1b1b1b; }
+.post-body a { color: #168acd; text-decoration: none; }
 .post-meta { font-size: 12px; color: #68786c; margin-top: 22px; }
 a { color: #276652; text-underline-offset: 3px; }
 .panel { border: 1px solid #d9dfd3; border-radius: 12px; padding: 22px; margin-bottom: 18px; background: #fafbf7; }

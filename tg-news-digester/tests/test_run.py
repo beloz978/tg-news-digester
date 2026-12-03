@@ -27,7 +27,9 @@ class RunTests(unittest.TestCase):
         }
         self.cache_path.write_text(yaml.safe_dump(self.state, allow_unicode=True), encoding="utf-8")
         self.settings_path.write_text(json.dumps({"chat_id_env": "TG_TEST_CHANNEL_ID"}), encoding="utf-8")
-        self.args = ["--cache", str(self.cache_path), "--settings", str(self.settings_path)]
+        self.env_path = Path(self.tmp.name) / ".env"
+        self.args = ["--cache", str(self.cache_path), "--settings", str(self.settings_path),
+                     "--env-file", str(self.env_path)]
 
     def test_preview_of_unapproved_draft_never_sends_or_requires_credentials(self):
         with patch.dict(os.environ, {}, clear=True), patch("publish.send_message") as sender, \
@@ -53,6 +55,27 @@ class RunTests(unittest.TestCase):
                 patch("sys.stdout", new=io.StringIO()):
             self.assertEqual(run.main(self.args + ["--send"]), 0)
         sender.assert_called_once_with("fake", "-100123", "<b>Тестовый пост</b>")
+
+    def test_local_channel_id_is_used_without_changing_other_entries(self):
+        original = 'TG_BOT_TOKEN=fake\nTG_CHANNEL_ID=@production\nTG_TEST_CHANNEL_ID="-10012345"\n'
+        self.env_path.write_text(original)
+        review.Cache(self.cache_path).approve(review.digest(self.state))
+        with patch.dict(os.environ, {}, clear=True), patch("publish.send_message", return_value=42) as sender, \
+                patch("sys.stdout", new=io.StringIO()):
+            self.assertEqual(run.main(self.args + ["--send"]), 0)
+        sender.assert_called_once_with("fake", "-10012345", "<b>Тестовый пост</b>")
+        self.assertEqual(self.env_path.read_text(), original)
+
+    def test_invite_or_username_cannot_be_inferred_and_is_not_rewritten(self):
+        review.Cache(self.cache_path).approve(review.digest(self.state))
+        for value in ("https://t.me/+abc", "@production", "12345"):
+            original = f'TG_BOT_TOKEN=fake\nTG_TEST_CHANNEL_ID={value}\n'
+            self.env_path.write_text(original)
+            with patch.dict(os.environ, {}, clear=True), patch("publish.send_message") as sender, \
+                    patch("sys.stderr", new=io.StringIO()):
+                self.assertEqual(run.main(self.args + ["--send"]), 1)
+            sender.assert_not_called()
+            self.assertEqual(self.env_path.read_text(), original)
 
 
 if __name__ == "__main__":

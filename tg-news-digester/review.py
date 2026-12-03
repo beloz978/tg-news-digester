@@ -268,6 +268,7 @@ def main(argv=None):
     sub.add_parser("terminal", help="Interactive preview → instructions → AI revision")
     serve = sub.add_parser("serve", help="Local browser preview and editor")
     serve.add_argument("--port", type=int, default=8765)
+    serve.add_argument("--open-browser", action="store_true", help="Open the local preview in the default browser")
     for name in ("feedback", "revise", "apply", "approve"):
         action = sub.add_parser(name)
         action.add_argument("--digest", required=True, help="Digest of the preview you reviewed")
@@ -290,7 +291,7 @@ def main(argv=None):
             terminal(cache)
         elif args.command == "serve":
             from review_server import serve
-            serve(cache, args.port)
+            serve(cache, args.port, open_browser=args.open_browser)
         elif args.command == "feedback":
             preview(cache.feedback(args.digest, args.instructions))
         elif args.command == "revise":
