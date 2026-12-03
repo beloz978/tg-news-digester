@@ -56,6 +56,21 @@ class RunTests(unittest.TestCase):
             self.assertEqual(run.main(self.args + ["--send"]), 0)
         sender.assert_called_once_with("fake", "-100123", "<b>Тестовый пост</b>")
 
+    def test_test_send_uses_current_draft_without_approval(self):
+        with patch.dict(os.environ, {"TG_BOT_TOKEN": "fake", "TG_TEST_CHANNEL_ID": "-100123",
+                                    "TG_CHANNEL_ID": "@production"}, clear=True), \
+                patch("publish.send_message", return_value=42) as sender, \
+                patch("sys.stdout", new=io.StringIO()):
+            self.assertEqual(run.main(self.args + ["--send", "--unapproved-test"]), 0)
+        sender.assert_called_once_with("fake", "-100123", "<b>Тестовый пост</b>")
+        self.assertIsNone(review.Cache(self.cache_path).read()["approved_digest"])
+
+    def test_test_send_still_requires_numeric_test_destination(self):
+        with patch.dict(os.environ, {"TG_BOT_TOKEN": "fake", "TG_CHANNEL_ID": "@production"}, clear=True), \
+                patch("publish.send_message") as sender, patch("sys.stderr", new=io.StringIO()):
+            self.assertEqual(run.main(self.args + ["--send", "--unapproved-test"]), 1)
+        sender.assert_not_called()
+
     def test_local_channel_id_is_used_without_changing_other_entries(self):
         original = 'TG_BOT_TOKEN=fake\nTG_CHANNEL_ID=@production\nTG_TEST_CHANNEL_ID="-10012345"\n'
         self.env_path.write_text(original)

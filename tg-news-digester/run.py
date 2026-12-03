@@ -40,7 +40,10 @@ def main(argv=None):
     parser.add_argument("--settings", type=Path, default=ROOT / "settings/test-channel.example.json")
     parser.add_argument("--env-file", type=Path, default=ROOT / ".env")
     parser.add_argument("--send", action="store_true", help="Send the accepted draft to the configured test channel")
+    parser.add_argument("--unapproved-test", action="store_true", help="Send current draft to the test channel without acceptance")
     args = parser.parse_args(argv)
+    if args.unapproved_test and not args.send:
+        parser.error("--unapproved-test requires --send")
     try:
         config = json.loads(args.settings.read_text(encoding="utf-8"))
         env_name = config.get("chat_id_env")
@@ -48,7 +51,11 @@ def main(argv=None):
             raise ValueError("Invalid chat_id_env in test-channel settings")
         cache = Cache(args.cache)
         if args.send:
-            bundle = cache.bundle()
+            if args.unapproved_test:
+                state = cache.read()
+                bundle = {"source": state["source"], "messages": state["current"]["messages"]}
+            else:
+                bundle = cache.bundle()
             settings = local_settings(args.env_file, env_name)
             channel = os.environ.get(env_name, settings.get(env_name, "")).strip()
             if not re.fullmatch(r"-100[0-9]+", channel):

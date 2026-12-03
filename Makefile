@@ -10,13 +10,16 @@ REVIEW_EXPORT ?= tg-news-digester/.review/accepted.json
 REVIEW_PORT ?= 8765
 
 .DEFAULT_GOAL := help
-.PHONY: help run test test-reader test-publisher test-preparer test-review check-post read read-html read-json preview send preview-data-career post-data-career preview-improved post-improved review-browser review-terminal review-chat preview-creative export-reviewed
+.PHONY: help run run-test test test-reader test-publisher test-preparer test-review check-post read read-html read-json preview send preview-data-career post-data-career preview-improved post-improved review-browser review-terminal review-chat preview-creative export-reviewed
 
 help: ## Show available operations
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "%-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 run: ## Send the accepted draft to the configured test channel
 	$(PYTHON) tg-news-digester/run.py --cache "$(REVIEW_CACHE)" --send
+
+run-test: ## Send the current draft to the test channel without approval
+	$(PYTHON) tg-news-digester/run.py --cache "$(REVIEW_CACHE)" --send --unapproved-test
 
 test: test-reader test-publisher test-preparer test-review ## Run all offline test suites
 
