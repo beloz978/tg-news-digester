@@ -5,7 +5,7 @@ make -f .tmp/Makefile help
 make -f .tmp/Makefile telegram-updates
 ```
 
-`telegram-updates` читает токен из `tg-news-digester/.env` и запрашивает
+`telegram-updates` читает токен из `../../tg-news-digester/.env` и запрашивает
 ожидающие обновления бота. Показывает только ID, название и тип обнаруженных
 чатов; сообщения и токен не выводит. Нужен доступ к Telegram Bot API, а у бота
 не должен быть включён webhook. Команда не отправляет сообщения. Результат

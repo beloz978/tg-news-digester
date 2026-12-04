@@ -26,9 +26,9 @@ tg-news-digester-dbt-v2.zip
 ## Phase 0 — Local, ignored snapshot (must precede project changes and remote operations)
 
 1. Verify repository root and inspect git status, uncommitted changes, existing `origin` URL, branches and recent history. Never run `git init` in an existing repo; never delete `.git`.
-2. Create `.archive/` locally, `chmod 700`, ensure `/.archive/` is in root `.gitignore`, verify with `git check-ignore -q .archive/verify`. If `.archive` is already tracked, STOP; ignoring does not untrack existing files.
-3. Snapshot **all** current files, including dotfiles, ignored files and `.git` history, as a compressed tarball in `.archive/`, excluding only `.archive` itself (prevent recursion). Use a unique filename, confirm readable tar listing, and calculate SHA256. The generator `all-gen-tg-news-github-codex.sh` does this and creates `.archive/*-git-state.txt`. Keep the snapshot strictly local; it may contain credentials.
-4. Do not add, commit, upload, attach to ChatGPT or copy to cloud any file under `.archive/`. Note that Git ignore is not a secrecy boundary for already-tracked files or older commits.
+2. Create `.archive` locally, `chmod 700`, ensure `/.archive/` is in root `.gitignore`, verify with `git check-ignore -q .archive/verify`. If `.archive` is already tracked, STOP; ignoring does not untrack existing files.
+3. Snapshot **all** current files, including dotfiles, ignored files and `.git` history, as a compressed tarball in `.archive`, excluding only `.archive` itself (prevent recursion). Use a unique filename, confirm readable tar listing, and calculate SHA256. The generator `all-gen-tg-news-github-codex.sh` does this and creates `.archive`. Keep the snapshot strictly local; it may contain credentials.
+4. Do not add, commit, upload, attach to ChatGPT or copy to cloud any file under `.archive`. Note that Git ignore is not a secrecy boundary for already-tracked files or older commits.
 
 ## Phase 1 — Repository audit / minimal integration planning
 
@@ -53,13 +53,13 @@ Identify overlaps, avoid duplicate ingestion and avoid unrelated refactors. Keep
 
 Preserve any existing `origin`; inspect it before doing anything. If `origin` already targets the intended remote, push current branch only after review; if it differs, stop and ask (never overwrite it automatically). If there is no remote and destination does not exist, create a new **private** GitHub repository with `gh repo create OWNER/tg-news-digester --private --source=. --remote=origin` *after* making an appropriate local commit. Then `git push -u origin HEAD` on the approved branch. If destination already exists, inspect it and avoid duplicate creation; do not force-push or assume unrelated histories can be merged. The first push must include a branch that Codex Cloud can select; if default branch setup needs a change, explain the exact steps and obtain approval instead of creating `main` blindly. Verify `git remote -v`, `gh repo view --json nameWithOwner,isPrivate,url,defaultBranchRef` and branch presence on remote.
 
-**No GitHub tokens, deploy keys or cloud credentials in repository files or agent chat.** Never add `.archive/` even with `git add -f`.
+**No GitHub tokens, deploy keys or cloud credentials in repository files or agent chat.** Never add `.archive` even with `git add -f`.
 
 ## Phase 4 — Connect Codex Cloud (manual UI / permissions)
 
 1. Open https://chatgpt.com/codex. Choose `Work in → Cloud → Select environment → Create environment` (or `Settings → Codex Cloud → Environments`).
 2. Connect GitHub when prompted, grant access to exactly the intended private repo `OWNER/tg-news-digester`; do not silently install an app or grant organization-wide permissions.
-3. Select the repository, review environment setup and package installs, save and **Publish** the environment. Confirm the intended branch is checked out for the task. A cloud workspace does not inherit Mac-local `.archive/`, local Telegram credentials, fish shell, GUI pasteboard or Telegram login.
+3. Select the repository, review environment setup and package installs, save and **Publish** the environment. Confirm the intended branch is checked out for the task. A cloud workspace does not inherit Mac-local `.archive`, local Telegram credentials, fish shell, GUI pasteboard or Telegram login.
 4. Set private sharing (`Only me`) unless explicitly requested otherwise. Do not provision Telegram user-session or unrestricted secrets. Use non-sensitive test fixtures for cloud tests; macOS `NSPasteboard` needs real local Mac validation.
 5. Start a read-only cloud smoke task: inventory key files and run safe offline tests. Ask it to propose changes/PRs, not to publish Telegram content. Capture the resulting environment link and actual test output.
 
@@ -71,7 +71,7 @@ Official docs:
 
 ## Success criteria
 
-- `.archive/pre-github-*.tar.gz` exists locally, contains the pre-change tree, passes `tar -tzf`, has a SHA256 check, and is ignored/untracked.
+- `.archive` exists locally, contains the pre-change tree, passes `tar -tzf`, has a SHA256 check, and is ignored/untracked.
 - Remote is the user-approved private GitHub repo; intended branch and latest approved commit are visible, with NO force push.
 - Project builds/tests are documented with exact commands and results; any pre-existing failures are explicitly noted, not concealed.
 - Codex Cloud environment can read the repo and run an offline inspection without macOS secrets.
