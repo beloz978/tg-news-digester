@@ -204,7 +204,9 @@ class ReviewTests(unittest.TestCase):
         import re
         original_links = re.findall(r'href="([^"]+)"', state["source"]["html"])
         rewritten_links = re.findall(r'href="([^"]+)"', "".join(state["current"]["messages"]))
-        self.assertEqual({link.replace("http://", "https://") for link in original_links}, set(rewritten_links))
+        # Links the editor explicitly asked to add on top of the source post.
+        added_links = {"https://t.me/dezoomcamp/226", "https://courses.datatalks.club/register/de-zoomcamp/"}
+        self.assertEqual({link.replace("http://", "https://") for link in original_links} | added_links, set(rewritten_links))
         self.assertEqual(state["source"]["message_id"], 297)
         self.assertEqual(state["source"]["channel"], "data_career_backstage")
         for topic in ("Артемий", "Аношину", "Никита", "Ваня", "worldwide", "hh.ru", "NVDA", "BTC", "Anthropic", "Gemini", "Claude Code", "Codex"):
