@@ -1,8 +1,12 @@
 # Backlog and status
 
-Updated: 2026-11-24
+Updated: 2026-12-30
 
 ## Current status
+
+- **Done:** offline preview and confirmed trial-send of the unaccepted New Year 2026
+  drafts (`make ny-preview`, `make ny-test-send DAY=30|31`); offline tests mock
+  Telegram and keyboard input. No real send has been run. See `docs/workflows.md`.
 
 - **Done:** full creative rewrite of post 297; YAML pre-cache with source snapshot,
   revision history and pending user instructions. Browser, terminal and Codex-chat
@@ -48,6 +52,13 @@ Updated: 2026-11-24
       publisher's JSON `messages` format. Keep publishing an explicit manual action.
 - [ ] Decide whether first comments belong in a release schema or remain separate.
 
+### P1 — New Year 2026 drafts (`data_career_is_back/ny2026/`)
+
+- [ ] Author confirms the P.S. about the author's review in `2026-12-31.json`
+      (`pending_confirmation`) before final publication.
+- [ ] Accept the final texts, then publish each day by an explicit manual send.
+      `make ny-test-send` reaches only the private test channel; nothing is scheduled.
+
 ### P2 — Add local Telegram Archive source
 
 - [ ] Verify a stable, documented local export interface before implementing an
@@ -61,6 +72,11 @@ Updated: 2026-11-24
 
 - [ ] Consider a local delivery ledger and parallel-run lock. Preserve operator
       inspection for uncertain network outcomes; avoid blind retries.
+
+### P2 — Configuration hygiene
+
+- [ ] Move the Telegram endpoint, timeouts and the `-100…` ID rule from literals in
+      `publish.py` and `run.py` into tracked settings, as `ny2026/settings.json` does.
 
 ## Deferred
 

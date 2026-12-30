@@ -51,6 +51,24 @@ JSON after acceptance. There is no automatic schedule, retry, delivery journal o
 deduplication. The repository does not automatically ingest Telegram posts or read
 Telegram Archive data today.
 
+## Trial-send the New Year 2026 drafts
+
+`data_career_is_back/ny2026/` holds unaccepted drafts: four messages for 30 December
+and one for 31 December. `make ny-preview` (optionally `DAY=30` or `DAY=31`) validates
+and prints them with the shared publisher checks. It needs no network, credentials
+or PyYAML. A `pending_confirmation` note in a bundle is printed after the preview; the
+P.S. about the author's review must be confirmed by the author before final publication.
+
+`make ny-test-send DAY=30` (or `DAY=31`) is a trial run, not acceptance of the text.
+It validates the whole selected day, reads `TG_BOT_TOKEN` and `TG_TEST_CHANNEL_ID`
+from the environment or the ignored `tg-news-digester/.env` (literal assignments, no
+shell evaluation), and never uses another channel. `getChat` must report that exact
+ID as a private channel; the title is shown and the operator types the full channel
+ID to send. Any other input cancels. A failure stops the series without a retry: inspect
+the channel, then resume with `START_AT=N`. Each run creates new messages. The days
+are sent separately and nothing is scheduled; final publication is a separate manual step.
+Counts, bundle names, the delay and the `getChat` endpoint are in `ny2026/settings.json`.
+
 ## Read one public Telegram post
 
 From `tg-news-digester/`, run `./tg-message-reader 'https://t.me/data_career_backstage/297'`.
