@@ -1,0 +1,75 @@
+# Current workflows
+
+## Review a full post with user instructions
+
+`make review-browser`, `make review-terminal`, and `make review-chat` share a YAML
+pre-cache with source identity, current Telegram HTML, pending instructions and
+revision history. The full creative rewrite of post 297 is the default draft.
+`make export-reviewed` exports only the accepted current version and runs publisher
+preview. AI revisions use a locally authenticated Codex CLI; preview, manual edits
+and chat handoff do not invoke it. See [the review workflow](editorial-review.md).
+
+## Prepare and validate a draft
+
+1. Write a Markdown draft under `post-preparer/drafts/<topic>/vN.md`.
+2. The optional Claude `PostToolUse` hook runs the checker after a write/edit. The
+   manual command is `cd post-preparer && just check-post drafts/<topic>/vN.md`.
+3. The checker extracts the post between the first two configured `---` separators
+   and an optional comment under the configured heading. It reports UTF-16 units
+   against the configured limits.
+4. A failing check requires editing the draft; it does not modify or publish it.
+
+## Preview and publish a release
+
+1. Prepare `tg-news-digester/posts/<release>.json` manually. It must contain a
+   nonempty `messages` array of Telegram-supported HTML strings. Other JSON fields
+   are editorial metadata and are not sent.
+2. Run `cd tg-news-digester && python3 publish.py posts/<release>.json` to validate
+   and print the HTML preview. Preview does not read credentials or call the network.
+3. To publish intentionally, configure `TG_BOT_TOKEN` and `TG_CHANNEL_ID` in the
+   process environment, then pass `--send`. `--channel` can override the destination.
+4. The CLI validates the complete series first, sends sequentially with a delay,
+   stops on the first error, and reports successful Telegram `message_id` values.
+   If delivery is uncertain, inspect the channel before resuming with `--start-at N`.
+
+For a post addressed to `@data_career_backstage`, `make preview-data-career
+CHANNEL_BUNDLE=path/to/post.json` previews the prepared bundle. After reviewing it,
+store `TG_BOT_TOKEN` in the ignored local file `tg-news-digester/.env` and run
+`make post-data-career CHANNEL_BUNDLE=path/to/post.json`. This uses the existing publisher and explicitly targets
+that channel. The token must belong to `@ahmadruit_bot`, be supplied locally, and
+never be committed or pasted into chat. The Makefile loads it only for the publish command.
+This target sends a supplied bundle; it does
+not generate improved editorial text. Each invocation publishes a new post.
+
+The prepared copy-edited bundle based on post 297 is
+`tg-news-digester/posts/data-career-backstage-297-improved.json`. Use
+`make preview-improved` to review its Telegram HTML. After accepting the wording,
+`make post-improved` sends that bundle to the channel using the ignored local `.env`.
+
+The Markdown checker remains independent; YAML review has a tested handoff to release
+JSON after acceptance. There is no automatic schedule, retry, delivery journal or
+deduplication. The repository does not automatically ingest Telegram posts or read
+Telegram Archive data today.
+
+## Read one public Telegram post
+
+From `tg-news-digester/`, run `./tg-message-reader 'https://t.me/data_career_backstage/297'`.
+The default output is the requested post body as Markdown. `--format plain` and
+`--format html` render alternate body formats; `--format json` includes the canonical
+source URL, channel, message ID, and Markdown body. The reader uses only the public
+web page and standard Python libraries. It does not authenticate, follow message links,
+fetch media, or publish. A missing post or changed/unsupported Telegram markup returns
+a diagnostic and nonzero status. The exact post is selected by its channel/message
+identity; adjacent posts and link previews are excluded.
+
+Run fixture-only reader tests with `python3 -m unittest discover -s tests -p 'test_tg_message_reader.py' -v`.
+
+## Verification commands
+
+```sh
+cd post-preparer && python3 -m pytest -q -p no:cacheprovider tests
+cd tg-news-digester && python3 -m unittest discover -s tests -v
+cd tg-news-digester && python3 publish.py posts/dbt-v2-2026-10-27.json
+```
+
+The preview command above does not publish. Never add `--send` when only verifying.

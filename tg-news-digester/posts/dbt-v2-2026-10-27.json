@@ -1,0 +1,143 @@
+{
+  "id": "dbt-v2-2026-10-27",
+  "language": "ru",
+  "as_of": "2026-10-27",
+  "timezone": "Asia/Tbilisi",
+  "primary_source": "https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2",
+  "editorial_note": "Facts verified in linked primary sources. Judgments explicitly labeled. No dbt/SQLMesh/Bruin benchmark or warehouse migration executed.",
+  "messages": [
+    "<b>dbt v2: что изменилось для инженера данных — 1/4</b>\n<i>Разбор на 27 октября 2026. В фокусе DuckDB, несколько движков, стоимость разработки и открытость.</i>\n\nМой главный вывод: dbt усиливает цикл «написал SQL → проверил локально → запустил». Но готовность этой схемы зависит от адаптера, режима анализа и конкретной функции.\n\n<b>Что уже описано в документации</b>\n• Rust-движок и ADBC-драйверы меняют устройство CLI и адаптеров. Ускоряются parse/compile; само по себе это не обещает ускорить SQL в вашем warehouse.\n• Ошибочные YAML-ключи и конфигурации теперь проверяются строже. Ранее незаметная опечатка может остановить миграцию.\n• <code>dbt lint</code> использует конфигурацию и коды правил SQLFluff.\n• Совместимые data tests можно объединять через <code>--batch-tests</code>. Экономию на своём проекте всё равно нужно измерять.\n\n<b>Метаданные становятся обычными данными</b>\nInformation Schema сохраняется в Parquet; её можно читать локальным DuckDB. После parse доступны определения проекта, после compile — больше сведений; типы и lineage колонок требуют strict analysis. Runtime-результаты появляются после run/build.\n\nЭто даёт понятные сценарии: найти модели без описаний, проверить стандарты проекта, дать агенту структурированный контекст. Встроенные checks проверяют правила проекта; data tests по-прежнему проверяют данные.\n\n<b>Важное различие дистрибутивов</b>\nСтандартный <code>dbt</code> и Apache-2.0-дистрибутив <code>dbt-oss</code> — разные поставки. По install guide в OSS отсутствуют SQL comprehension/static analysis, LSP и встроенный lint. У стандартного dbt режим strict требует <code>dbt login</code>; без входа он откатывается к baseline. Поэтому «бесплатно» и «все функции в Apache-версии» — разные утверждения.\n\n<a href=\"https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2\">Upgrade guide</a> · <a href=\"https://docs.getdbt.com/docs/build/dbt-information-schema\">Information Schema</a> · <a href=\"https://docs.getdbt.com/docs/local/install-dbt-v2\">Состав OSS</a> · <a href=\"https://docs.getdbt.com/docs/build/about-static-analysis\">Режимы анализа</a>",
+    "<b>DuckDB и multi-engine в dbt v2 — 2/4</b>\n\nЗа словом «локально» скрываются разные возможности.\n\n<b>1. Запуск моделей на DuckDB</b>\nВ v2 встроен DuckDB-адаптер для CLI. Можно строить модели в локальной базе. Это продолжение существовавшего сценария dbt-duckdb, а не первое появление DuckDB в экосистеме. Наличие локального движка само по себе не переносит BigQuery- или ClickHouse-специфичный SQL.\n\n<b>2. Unit-тесты warehouse SQL на DuckDB</b>\nДобавлен экспериментальный <code>compute: local</code> с флагом <code>DBT_ENGINE_EXPERIMENTAL_LOCAL_UNIT_TESTS=true</code>.\n\nСейчас документация ограничивает этот путь BigQuery и Snowflake. Тест использует fixtures, но при первом запуске dbt получает схемы upstream-таблиц из платформы и затем кеширует их. Нужен strict analysis; неподдержанная функция может сорвать перевод в DuckDB. Автоматического fallback в warehouse нет.\n\nПрактический смысл: быстро проверять бизнес-логику SQL. Проверку настоящего MERGE, прав, типов и поведения production-движка следует оставлять интеграционному прогону. Полностью автономный offline-дебаг любого DWH из этого не следует.\n\n<b>3. Разные адаптеры в одном запуске</b>\nТакой режим теперь заявлен, но тоже экспериментален: <code>DBT_ENGINE_EXPERIMENTAL_MULTI_ADAPTER=true</code>. Его нельзя приравнивать к давно существующему переключению dev/prod targets.\n\nДля обмена таблицами между платформами cross-platform Mesh описывает общий Iceberg-каталог и синхронизацию метаданных. Маршрутизация вычислений и доступ движков к одним данным — две отдельные задачи. Произвольный JOIN BigQuery + ClickHouse + Spark не возникает от одного флага.\n\n<b>Что показал свежий практический кейс</b>\nВ связанном с Reddit разборе Greybeam авторы собрали Snowflake ↔ DuckDB на общих Iceberg-таблицах. Но multi-adapter на версии 2.0.6 у них упал с <code>drop_indexes_on_relation</code>; рабочий пример использует отдельные invocations. Это результат их конфигурации и версии, а не доказательство неисправности всех релизов.\n\n<a href=\"https://docs.getdbt.com/docs/build/unit-tests#run-unit-tests-locally\">Ограничения local tests</a> · <a href=\"https://docs.getdbt.com/docs/mesh/cross-platform-mesh?version=2\">Mesh / Iceberg</a> · <a href=\"https://www.greybeam.ai/blog/run-dbt-on-snowflake-and-duckdb\">Кейс Greybeam</a> · <a href=\"https://www.reddit.com/r/dataengineering/comments/1xbt65i/i_tested_dbt_v2_and_how_to_run_multiple_engines/\">Обсуждение кейса</a>",
+    "<b>dbt v2 vs SQLMesh vs OpenDBT vs Bruin — 3/4</b>\n<i>Ниже — инженерная оценка по задачам, а не рейтинг «кто быстрее».</i>\n\n<b>dbt v2 — развитие существующего dbt-проекта</b>\nСохраняет язык моделей и DAG, усиливает анализ SQL и локальную обратную связь. Local unit tests и multi-adapter стоит оценивать как эксперименты. Для открытости сравнивайте именно состав dbt и dbt-oss, а не только название движка.\n\n<b>SQLMesh — управление изменениями и пересчётами</b>\nPlan показывает затронутые модели и необходимые backfill-интервалы до применения. Virtual environments позволяют переиспользовать неизменённые физические таблицы. Есть SQL/Python-модели и unit-тесты; Есть тестирование на DuckDB, а test connection можно заменить.\n\nMulti-engine документирован через gateways и выбор gateway у модели. При общем virtual layer нужен доступ к общему каталогу; при раздельных каталогах можно использовать gateway-managed virtual layer. Это не автоматическая доставка данных между любыми базами.\n\nМой выбор для PoC: SQLMesh, если главный риск — корректно и экономно пересчитать историю после изменения логики. Проверять нужно и накладные расходы state/virtual layer, и поддержку нужного движка.\n\n<b>OpenDBT — расширение Python dbt Core</b>\nЗдесь имеется в виду <code>memiiso/opendbt</code>. Проект динамически расширяет Python-код dbt Core, добавляет local Python/dlt, каталог и интеграции. В зависимостях есть dbt-duckdb.\n\nЭто интересный путь для существующего Python-стека. Из его README не следует совместимость патчей с Rust-runtime v2. Я бы фиксировал версии и отдельно проверял совместимость; обещать ему все новые возможности v2 оснований нет.\n\n<b>Bruin — один проект для ingestion + SQL/Python + quality</b>\nЕсть ingestr, изолированные Python-окружения, DuckDB, lineage и проверки. У asset задаются тип и connection: можно организовать шаги на разных платформах, включая BigQuery и ClickHouse.\n\nМой выбор для быстрого end-to-end MVP: проверить Bruin первым, если хочется уменьшить число отдельных инструментов. Но multi-platform DAG сам по себе не означает единую семантику SQL или автоматический обмен таблицами. Трансферы и границы движков нужно проектировать явно.\n\n<a href=\"https://sqlmesh.readthedocs.io/en/stable/concepts/overview/\">SQLMesh: plan и environments</a> · <a href=\"https://sqlmesh.readthedocs.io/en/stable/concepts/tests/\">Тесты SQLMesh</a> · <a href=\"https://github.com/SQLMesh/sqlmesh/blob/main/docs/guides/multi_engine.md\">Multi-engine</a> · <a href=\"https://github.com/memiiso/opendbt\">OpenDBT</a> · <a href=\"https://getbruin.com/docs/bruin/\">Bruin</a>",
+    "<b>Что это меняет для гибридной платформы — 4/4</b>\n<i>Выводы для стека BigQuery + ClickHouse + Trino/Spark и разработки с DuckDB.</i>\n\n<b>Четыре тенденции, которые имеет смысл проверять на практике</b>\n\n• <b>DuckDB как быстрый цикл разработки.</b> Проверять бизнес-логику на маленьких fixtures локально; отдельно проверять материализации, специфичные функции и стоимость на целевом движке. Локальные тесты полезны, когда чётко понятны их границы.\n\n• <b>Общие таблицы вместо копий на каждый движок.</b> Iceberg/каталог могут дать нескольким engines доступ к одним данным. Но остаются совместимость формата, права, refresh метаданных и особенности записи. Выбор engine у модели не решает всё это автоматически.\n\n• <b>Метаданные для coding agents.</b> Parquet Information Schema даёт агенту SQL-интерфейс к проекту. В dbt v2 через packages можно доставлять SKILL.md: <code>dbt deps</code> устанавливает инструкции для выбранного <code>ai_provider</code>, в том числе Codex и Claude. Мой вывод: ценность в коротком проверяемом цикле изменения, а не только в генерации SQL.\n\n• <b>Экономия на пересчётах.</b> SQLMesh имеет явный plan/backfill-процесс. У dbt следует отдельно оценивать incrementals и dbt State, у Bruin — интервалы и стратегии материализации. Наличие одного флага или CLI ещё не означает одинаковую модель управления состоянием.\n\n<b>Что делать с BigQuery + ClickHouse сейчас</b>\nВ текущем upgrade guide ClickHouse для v2 помечен private beta, Spark — beta и CLI only. Поэтому для ClickHouse-платформы я бы начал с отдельного PoC, сохранив рабочий v1-путь. Для BigQuery уже интересно проверить local unit tests, учитывая login/strict и необходимость upstream-схем.\n\nПлан проверки: 5–10 показательных моделей, одни fixtures и edge cases, сравнение результата на DuckDB и production-engine, затем incremental rerun/backfill. Замерить parse/compile, стоимость CI и корректность повторного запуска. Эти результаты полезнее общего обещания «Rust всё ускорит».\n\nВ свежем треде о зрелости dbt 2 обсуждают скорость парсинга, документацию и совместимость пакетов. Это опыт участников, а не независимый benchmark. Статусы адаптеров и функций выше сверены с официальной документацией; собственный production-прогон этих стеков здесь не выполнялся.\n\n<a href=\"https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2\">Адаптеры и миграция</a> · <a href=\"https://docs.getdbt.com/docs/dbt-ai/package-skills\">Agent skills</a> · <a href=\"https://www.reddit.com/r/dataengineering/comments/1wv2jo5/thoughts_on_dbt_2_maturity/\">Тред о зрелости</a>\n\n#dbt #SQLMesh #OpenDBT #Bruin #DuckDB #DataEngineering"
+  ],
+  "sources": [
+    {
+      "id": "dbt-upgrade",
+      "url": "https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2",
+      "kind": "official_docs",
+      "supports": "Rust/ADBC, validation, lint, batch tests, experiments, adapter status"
+    },
+    {
+      "id": "dbt-info-schema",
+      "url": "https://docs.getdbt.com/docs/build/dbt-information-schema",
+      "kind": "official_docs",
+      "supports": "Parquet metadata and different stages of metadata generation"
+    },
+    {
+      "id": "dbt-oss",
+      "url": "https://docs.getdbt.com/docs/local/install-dbt-v2",
+      "kind": "official_docs",
+      "supports": "Apache-2.0 OSS distribution and exclusions"
+    },
+    {
+      "id": "dbt-analysis",
+      "url": "https://docs.getdbt.com/docs/build/about-static-analysis",
+      "kind": "official_docs",
+      "supports": "baseline versus strict, login requirement"
+    },
+    {
+      "id": "dbt-unit-tests",
+      "url": "https://docs.getdbt.com/docs/build/unit-tests",
+      "kind": "official_docs",
+      "supports": "Local test support limited to BigQuery/Snowflake, schemas/cache, strict analysis, no remote fallback; does not test actual merge"
+    },
+    {
+      "id": "dbt-mesh",
+      "url": "https://docs.getdbt.com/docs/mesh/cross-platform-mesh?version=2",
+      "kind": "official_docs",
+      "supports": "Shared Iceberg catalogs and metadata synchronization; beta"
+    },
+    {
+      "id": "duckdb-dbt",
+      "url": "https://duckdb.org/2026/09/22/dbt-fusion",
+      "kind": "vendor_primary",
+      "supports": "Built-in DuckDB adapter and pre-existing Python dbt-duckdb"
+    },
+    {
+      "id": "dbt-skills",
+      "url": "https://docs.getdbt.com/docs/dbt-ai/package-skills",
+      "kind": "official_docs",
+      "supports": "SKILL.md distribution via dbt deps and ai_provider"
+    },
+    {
+      "id": "sqlmesh-concepts",
+      "url": "https://sqlmesh.readthedocs.io/en/stable/concepts/overview/",
+      "kind": "official_docs",
+      "supports": "plan, backfill intervals, virtual environments, SQL/Python"
+    },
+    {
+      "id": "sqlmesh-tests",
+      "url": "https://sqlmesh.readthedocs.io/en/stable/concepts/tests/",
+      "kind": "official_docs",
+      "supports": "Unit tests and configurable test connections"
+    },
+    {
+      "id": "sqlmesh-multi",
+      "url": "https://github.com/SQLMesh/sqlmesh/blob/main/docs/guides/multi_engine.md",
+      "kind": "official_repo",
+      "supports": "Per-model gateways and shared versus gateway-managed virtual layers"
+    },
+    {
+      "id": "opendbt",
+      "url": "https://github.com/memiiso/opendbt",
+      "kind": "official_repo",
+      "supports": "Dynamic Python dbt Core extensions, dlt/Python/catalog"
+    },
+    {
+      "id": "opendbt-dependencies",
+      "url": "https://github.com/memiiso/opendbt/blob/main/pyproject.toml",
+      "kind": "official_repo",
+      "supports": "Python dependencies including dbt-duckdb; not evidence of Rust v2 compatibility"
+    },
+    {
+      "id": "bruin",
+      "url": "https://getbruin.com/docs/bruin/",
+      "kind": "official_docs",
+      "supports": "Ingestion, SQL/Python, checks, platform support"
+    },
+    {
+      "id": "bruin-assets",
+      "url": "https://getbruin.com/docs/bruin/assets/definition-schema.html",
+      "kind": "official_docs",
+      "supports": "Per-asset type and connection"
+    },
+    {
+      "id": "bruin-duckdb",
+      "url": "https://getbruin.com/docs/bruin/platforms/duckdb.html",
+      "kind": "official_docs",
+      "supports": "DuckDB SQL assets and materializations"
+    },
+    {
+      "id": "greybeam-case",
+      "url": "https://www.greybeam.ai/blog/run-dbt-on-snowflake-and-duckdb",
+      "kind": "firsthand_vendor_case",
+      "supports": "Snowflake/DuckDB Iceberg example; authors report multi-adapter failure on 2.0.6 and use separate invocations",
+      "caveat": "Version- and configuration-specific report; not independently reproduced here"
+    },
+    {
+      "id": "multi-engine-thread",
+      "url": "https://www.reddit.com/r/dataengineering/comments/1xbt65i/i_tested_dbt_v2_and_how_to_run_multiple_engines/",
+      "kind": "community_thread",
+      "supports": "Discussion context only; technical claims grounded in docs and original case"
+    },
+    {
+      "id": "maturity-thread",
+      "url": "https://www.reddit.com/r/dataengineering/comments/1wv2jo5/thoughts_on_dbt_2_maturity/",
+      "kind": "community_thread",
+      "supports": "Participants discuss parsing speed, migration and package compatibility; no general benchmark claims"
+    },
+    {
+      "id": "telegram-api",
+      "url": "https://core.telegram.org/bots/api#sendmessage",
+      "kind": "official_docs",
+      "supports": "sendMessage, HTML parse mode, 4096-character limit and link preview options"
+    },
+    {
+      "id": "sqlmesh-environments",
+      "url": "https://sqlmesh.readthedocs.io/en/stable/concepts/environments/",
+      "kind": "official_docs",
+      "supports": "Physical table reuse across virtual environments"
+    }
+  ]
+}

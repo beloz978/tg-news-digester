@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Редактор поста · Data Career Backstage</title>
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div class="eyebrow">DATA CAREER BACKSTAGE · РЕДАКТОР</div>
+    <h1>Сначала текст.<br>Потом — публикация.</h1>
+    <p>Прочитайте, задайте направление правок и примите подходящую версию.</p>
+  </header>
+  <main>
+    <section class="preview-column" aria-label="Предпросмотр">
+      <div class="toolbar"><span id="version">Загрузка…</span><button id="refresh">Перечитать YAML</button></div>
+      <div id="messages"></div>
+      <p class="muted">Предпросмотр форматирования и длины. Оформление в Telegram может отличаться.</p>
+      <details><summary>Исходный пост</summary><a id="source-link" target="_blank" rel="noopener noreferrer">Открыть источник ↗</a><pre id="source"></pre></details>
+      <details><summary>История версий</summary><div id="history"></div></details>
+    </section>
+    <aside>
+      <section class="panel">
+        <h2>Что улучшаем?</h2>
+        <label for="instructions">Инструкции для следующей версии</label>
+        <textarea id="instructions" rows="7" maxlength="12000" placeholder="Например: сделай начало дерзче, сохрани самоиронию, сократи блок про рынки и усили финальный вопрос."></textarea>
+        <button id="revise" class="primary">Создать новую версию</button>
+        <p class="muted">AI-правка через Codex. Исходник, черновик и инструкции передаются модели; обычно это занимает несколько минут.</p>
+        <button id="feedback">Сохранить инструкции для чата</button>
+        <p id="pending" class="muted"></p>
+      </section>
+      <section class="panel">
+        <h2>Готово к следующему шагу?</h2>
+        <p id="approval">Эта версия ожидает проверки.</p>
+        <button id="approve">Принять эту версию</button>
+        <a id="export" class="button" href="/api/export" hidden>Скачать принятый JSON</a>
+        <p class="muted">Принятие разрешает экспорт. Публикация запускается отдельно.</p>
+      </section>
+      <details class="panel"><summary>Исправить текст вручную</summary>
+        <p class="muted">HTML Telegram: b, i, a href, code, pre. Каждое поле — отдельное сообщение.</p>
+        <div id="editors"></div><button id="save">Сохранить как новую версию</button>
+      </details>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p id="cache" class="muted path"></p>
+    </aside>
+  </main>
+</body>
+</html>
