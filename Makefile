@@ -19,7 +19,7 @@ help: ## Show available operations
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "%-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 ny-preview: ## Preview New Year drafts offline (never sends): make ny-preview [DAY=30|31]
-	$(PYTHON) $(NY_POSTS) $(DAY)
+	$(PYTHON) $(NY_POSTS) $(if $(DAY),"$(DAY)")
 
 ny-test-send: ## Trial-send one day to the private test channel after typing its ID: make ny-test-send DAY=30|31 [START_AT=N]
 	@test -n "$(DAY)" || { echo 'Set DAY=30 or DAY=31' >&2; exit 2; }

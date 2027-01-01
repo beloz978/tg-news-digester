@@ -2,6 +2,7 @@ import importlib.util
 import io
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -231,6 +232,23 @@ class NyTestPostsTests(unittest.TestCase):
         code, out, err = self.run_main("31", "--send")
         self.assertEqual(code, 0)
         self.assertNotIn(TOKEN, out + err)
+
+    def test_token_is_hidden_even_if_the_request_cannot_be_built(self):
+        with patch.object(ny, "Request", side_effect=ValueError(f"bad url: https://api.telegram.org/bot{TOKEN}/getChat")):
+            code, out, err = self.run_main("31", "--send")
+        self.assertEqual(code, 1)
+        self.assertIn("getChat", err)
+        self.assertNotIn(TOKEN, out + err)
+        self.assert_nothing_sent()
+
+    def test_make_preview_passes_day_as_one_argument(self):
+        # Dry run only: a regression must not reach a real .env or the network.
+        result = subprocess.run(["make", "-n", "ny-preview", "DAY=30 --send"], cwd=NY_DIR.parents[1],
+                                capture_output=True, encoding="utf-8")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        words = shlex.split(result.stdout)
+        self.assertIn("30 --send", words)
+        self.assertNotIn("--send", words)
 
 
 if __name__ == "__main__":

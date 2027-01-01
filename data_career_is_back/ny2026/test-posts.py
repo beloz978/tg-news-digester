@@ -17,9 +17,9 @@ import publish  # noqa: E402  shared HTML validation and sender
 
 def confirm_private_channel(token, channel, url, timeout):
     """Return the channel title only if getChat reports this exact private channel."""
-    request = Request(url.format(token=token), data=json.dumps({"chat_id": channel}).encode(),
-                      headers={"Content-Type": "application/json"})
     try:
+        request = Request(url.format(token=token), data=json.dumps({"chat_id": channel}).encode(),
+                          headers={"Content-Type": "application/json"})
         with urlopen(request, timeout=timeout) as response:
             info = json.load(response)["result"]
         if (str(info["id"]) != channel or info["type"] != "channel"
