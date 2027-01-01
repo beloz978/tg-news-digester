@@ -7,7 +7,7 @@ Its first target is the public Telegram post
 ## Before implementation
 
 Read `AGENTS.md`, `docs/architecture.md`, `docs/workflows.md`, `docs/audit.md`, and
-the existing reader prompt at `../.ai/prompt-261121-02-tg-public-post-clipboard.md`.
+the existing reader prompt at `../.ai/prompts/prompt-261121-02-tg-public-post-clipboard.md`.
 Inspect current source, tests, dependencies, and working tree. The repository has no
 reader implementation yet. Keep the change scoped to the reader and its docs/tests;
 do not overwrite unrelated user changes.

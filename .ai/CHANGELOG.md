@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01
+
+- Moved the three `all-gen-*.sh` generators to `.ai/.archive/` and the two remaining
+  prompts to `.ai/prompts/`; updated the paths that point at them.
+
 ## 2026-11-24
 
 - Documented the audited current architecture and the draft, preview, and publish
