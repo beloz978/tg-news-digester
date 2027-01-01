@@ -105,3 +105,22 @@ preview-improved: ## Preview the improved post for @data_career_backstage withou
 
 post-improved: ## Send the reviewed improved post to @data_career_backstage via TG_BOT_TOKEN
 	$(MAKE) post-data-career CHANNEL_BUNDLE="$(IMPROVED_BUNDLE)"
+
+# Content planner: idea registries per content type and the content plan (content-planner/README.md)
+.PHONY: plan plan-chat stream-collect test-planner
+
+plan: ## Validate idea registries and print the content plan (offline, never sends)
+	$(PYTHON) content-planner/scripts/content_plan.py
+
+plan-chat: ## Print the planning prompt, rules, registries and current plan for an AI chat
+	@tail -n +1 content-planner/plan-prompt.md content-planner/config/config.yaml content-planner/registry/*.yaml
+	@echo; $(PYTHON) content-planner/scripts/content_plan.py
+
+stream-collect: ## Show new article candidates: make stream-collect STREAM=radio-t (reads public pages)
+	@test -n "$(STREAM)" || { echo 'Set STREAM=<name from planner.streams>' >&2; exit 2; }
+	@$(PYTHON) content-planner/scripts/collect_stream.py "$(STREAM)" $(ARGS)
+
+test-planner: ## Test idea registry validation and the plan calendar (offline)
+	cd content-planner && $(PYTHON) -m unittest discover -s tests -v
+
+test: test-planner

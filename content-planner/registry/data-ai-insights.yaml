@@ -1,0 +1,43 @@
+# Стрим «Data&AI Insights». Поля записи: id, title, status (обязательные); planned_for, sources, draft, notes.
+# sources: сначала пост или выпуск, где нашли, затем оригинал, затем связанные источники.
+- id: dai-agent-needs-metrics
+  title: Аналитический агент не знает, что такое ваша выручка — три опыта, один вывод
+  status: drafting
+  sources:
+    - https://t.me/data_ai_insights/3813
+    - https://habr.com/ru/companies/ecom_tech/articles/1123568
+    - https://t.me/data_ai_insights/3805
+    - https://medium.com/@AnalyticsAtMeta/scaling-ai-native-analytics-patterns-at-meta-b29162cb46bf
+    - https://t.me/data_ai_insights/3783
+    - https://towardsdatascience.com/hybrid-text-to-sql-evaluation-high-accuracy-for-lower-cost-than-an-llm-judge
+    - https://github.com/rmartinshort/txt2sql_evaluation
+  draft: post-preparer/drafts/2027-01-01-agent-needs-metrics/v1.md
+  notes: Целиком прочитана только статья на Хабре; что сверить по остальным — в чек-листе черновика.
+
+- id: dai-auto-ontology
+  title: Онтология, граф знаний или семантический слой — что давать агенту для text-to-SQL
+  status: idea
+  sources:
+    - https://t.me/data_ai_insights/3794
+    - https://medium.com/intellyticssolutions/nvidia-auto-ontology-vs-traditional-semantic-layers-a-new-approach-to-enterprise-text-to-sql-dd0f3b734fdc
+    - https://t.me/data_ai_insights/3831
+  notes: Оригинал поста 3831 не найден; статьи не прочитаны.
+
+- id: dai-extraction-vs-llm
+  title: Модели извлечения против дешёвых LLM — что получаешь за меньшую цену
+  status: idea
+  sources:
+    - https://t.me/data_ai_insights/3836
+    - https://towardsdatascience.com/extraction-models-vs-cheap-llms-what-you-get-for-the-lower-price
+    - https://github.com/tomasonjo/llm-vs-extractors-benchmark
+  notes: Есть репозиторий с бенчмарком — можно повторить самому. Статья не прочитана.
+
+- id: dai-de-after-ai
+  title: Профессия после ИИ — «Data Engineering After AI» и «третья эра» дата-инженерии
+  status: idea
+  sources:
+    - https://t.me/data_ai_insights/3807
+    - https://www.dataengineeringweekly.com/p/data-engineering-after-ai
+    - https://t.me/data_ai_insights/3840
+    - https://medium.com/@dataexpert/data-engineering-is-entering-its-3rd-era-6b5dece1fd9e
+  notes: Сравнить два взгляда на одну тему; статьи не прочитаны.

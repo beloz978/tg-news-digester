@@ -1,0 +1,21 @@
+# Авторские посты. Поля записи: id, title, status (обязательные); planned_for, sources, draft, notes.
+- id: ny2026-greeting
+  title: Новогоднее поздравление — «не быть заменёнными ИИшкой»
+  status: drafting
+  planned_for: 2027-01-01
+  draft: post-preparer/drafts/2027-01-01-ny-greeting/v1.md
+  notes: >-
+    Последняя версия из чата ChatGPT — «с наступившим». Ранняя версия «с наступающим» лежит
+    в ветке feat/ny2026-test-send. Баннер — в чате, прикладывается вручную.
+
+- id: job-search-automation
+  title: Автоматизация поиска работы — и работа по автоматизации поиска работы
+  status: idea
+  notes: Тема из итогов года (сообщение 4) и поста 297 — worldwide remote, DE + AI / agentic.
+
+- id: harness-engineering-setup
+  title: Harness Engineering на практике — AGENTS.md, скиллы, MCP, worktree и тесты для агентов
+  status: idea
+  sources:
+    - https://openai.com/index/harness-engineering/
+  notes: Тема из итогов года (сообщение 4).

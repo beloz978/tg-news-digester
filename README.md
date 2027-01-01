@@ -74,3 +74,17 @@ Review the preview before sending. A repeated send creates another channel post.
 The prepared post based on message 297 can be previewed with `make preview-improved`;
 `make post-improved` sends that reviewed bundle using the default file
 `tg-news-digester/posts/data-career-backstage-297-improved.json`.
+
+## Контент-план и реестры идей
+
+Идеи публикаций лежат в реестрах по видам контента — дайджест, разбор, авторский пост, голосовалка,
+вопрос к аудитории: `content-planner/registry/<вид>.yaml`. Дата в поле `planned_for` ставит идею в план.
+
+```sh
+make plan        # проверить реестры и показать план на ближайшие недели с предупреждениями
+make stream-collect STREAM=radio-t   # новые статьи для стримов data-ai-insights и radio-t
+make plan-chat   # то же плюс правила и реестры — контекст для составления плана в ИИ-чате
+```
+
+Команды работают офлайн и ничего не публикуют. Подробности:
+[content-planner/README.md](content-planner/README.md).

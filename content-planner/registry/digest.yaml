@@ -1,0 +1,38 @@
+# Дайджесты. Поля записи: id, title, status (обязательные); planned_for, sources, draft, notes.
+- id: comeback-297
+  title: «Телега-тележенька, заводись» — возвращение в канал и подборка DE-сообщества
+  status: drafting
+  sources:
+    - https://t.me/data_career_backstage/297
+  draft: tg-news-digester/posts/data-career-backstage-297-review.yaml
+  notes: >-
+    Переработка поста 297, версия не принята (make review-chat). Возвращение уже объявлено
+    постом data_career/2267 — решить, нужна ли эта версия.
+
+- id: ny2026-year-digest
+  title: Итоги 2026 года — перекличка, DE-блогеры, дата-тулинг, Agentic Engineering
+  status: drafting
+  draft: data_career_is_back/ny2026/2026-12-30.json
+  notes: >-
+    Серия из 4 сообщений в ветке feat/ny2026-test-send. Сообщение 1 вышло в расширенном виде
+    (q-roll-call-2267), 2 и 4 переработаны в de-train и q-ai-and-hiring; остаётся 3 — дата-тулинг.
+
+- id: de-train
+  title: DE-тг-селебрити и анонс DE-паровозика
+  status: drafting
+  sources:
+    - https://t.me/data_career/2267
+  draft: post-preparer/drafts/2027-01-01-de-train/v1.md
+  notes: Анонсирован в посте 2267. Механика паровозика — черновая идея из чата ChatGPT, автор не подтверждал.
+
+- id: subscribers-channels
+  title: Подборка «Кого читают и что пишут подписчики Data & AI Career»
+  status: idea
+  notes: Обещана в перекличке (пост data_career/2267); собирается из ответов в комментариях.
+
+- id: tldr-data-favorites
+  title: Разбираю «Избранное» — что накопилось в TLDR Data
+  status: idea
+  sources:
+    - https://t.me/tldr_data
+  notes: «Надо будет отдельно пройтись на каникулах» (итоги года, сообщение 2).

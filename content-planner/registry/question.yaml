@@ -1,0 +1,29 @@
+# Вопросы к аудитории. Поля записи: id, title, status (обязательные); planned_for, sources, draft, notes.
+- id: q-roll-call-2267
+  title: «Среда, чуваки!» — возвращение в канал и перекличка авторов
+  status: published
+  planned_for: 2026-12-30
+  sources:
+    - https://t.me/data_career/2267
+  notes: Вышел 2026-12-30. Обещает ИИ-замену, DE-селебрити, Meme Pack, DE-паровозик, итоги и поздравление.
+
+- id: q-worldwide-remote
+  title: Где и как ищете worldwide remote для DE + AI / agentic — площадки, запросы, автоматизаторы
+  status: idea
+  sources:
+    - https://t.me/data_career_backstage/297
+
+- id: q-claude-code-access
+  title: Claude Code — что с доступом и блокировками, свежий личный опыт
+  status: idea
+  sources:
+    - https://t.me/data_career_backstage/297
+
+- id: q-ai-and-hiring
+  title: Кого из нас уже заменила ИИшка — и кого из-за неё передумали нанимать
+  status: drafting
+  sources:
+    - https://t.me/data_career/2267
+    - https://www.anthropic.com/research/economic-index-december-2026-report
+  draft: post-preparer/drafts/2027-01-01-ai-replaced/v1.md
+  notes: Анонсирован в посте 2267; текст из чата ChatGPT.

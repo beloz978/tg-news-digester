@@ -82,9 +82,29 @@ identity; adjacent posts and link previews are excluded.
 
 Run fixture-only reader tests with `python3 -m unittest discover -s tests -p 'test_tg_message_reader.py' -v`.
 
+## Plan content from the idea registries
+
+`content-planner/registry/<type>.yaml` holds one idea registry per content type listed in
+`content-planner/config/config.yaml`: digest, breakdown, post, poll and question. An idea
+needs `id`, `title` and `status`; `planned_for: YYYY-MM-DD` puts it on the plan. `sources`,
+`draft` and `notes` are optional, other fields are rejected. Remove an entry to drop an idea.
+
+Streams (`planner.streams`) are recurring rubrics with their own registry. `make stream-collect
+STREAM=data-ai-insights` (or `radio-t`) reads public pages and prints only articles not seen before.
+
+`make plan` validates every registry and prints the weeks of the configured horizon, later
+items and undated ideas. It warns about overdue unpublished items and weeks below the
+configured minimum. Warnings do not fail the command; an invalid registry does. The planner
+is offline and independent: it does not read drafts, credentials or Telegram, and it never
+publishes. `make plan-chat` prints the planning prompt, rules, registries and current plan
+as context for an AI chat. Proposed dates are applied by editing the registry YAML and
+re-running `make plan`. Polls are planned here but created in Telegram by hand, because the
+publisher sends text messages only. See [the planner guide](../content-planner/README.md).
+
 ## Verification commands
 
 ```sh
+cd content-planner && python3 -m unittest discover -s tests -v
 cd post-preparer && python3 -m pytest -q -p no:cacheprovider tests
 cd tg-news-digester && python3 -m unittest discover -s tests -v
 cd tg-news-digester && python3 publish.py posts/dbt-v2-2026-10-27.json

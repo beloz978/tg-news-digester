@@ -1,0 +1,38 @@
+# Стрим «Радио-Т». Поля записи: id, title, status (обязательные); planned_for, sources, draft, notes.
+# sources: сначала пост или выпуск, где нашли, затем оригинал, затем связанные источники.
+- id: rt-agent-loops
+  title: Агент в цикле — что решает обвязка, а что модель
+  status: drafting
+  sources:
+    - https://radio-t.com/p/2026/12/19/podcast-1043/
+    - https://jonathannen.com/principles-of-loop-engineering/
+    - https://radio-t.com/p/2026/12/05/podcast-1041/
+    - https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard
+    - https://radio-t.com/p/2026/12/12/podcast-1042/
+    - https://thenewstack.io/bash-only-agent-harness/
+    - https://www.youtube.com/watch?v=AnUH-wLTizU
+  draft: post-preparer/drafts/2027-01-01-agent-loops/v1.md
+  notes: Что сверить по The New Stack и докладу — в чек-листе черновика.
+
+- id: rt-code-graph-tokens
+  title: Граф кода вместо чтения файлов — можно ли так срезать расходы агента на токены
+  status: idea
+  sources:
+    - https://radio-t.com/p/2026/12/19/podcast-1043/
+    - https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner
+  notes: Вендорская статья Google Cloud, не прочитана; искать независимые замеры.
+
+- id: rt-semver-is-dead
+  title: Semantic Versioning умер? Что это значит для пакетов и контрактов данных
+  status: idea
+  sources:
+    - https://radio-t.com/p/2026/12/26/podcast-1044/
+    - https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html
+  notes: Статья не прочитана; параллель с контрактами данных — наша.
+
+- id: rt-oss-ai-ban
+  title: Codeberg и Forgejo против ИИ — продолжение темы «GenAI-код vs Open Source»
+  status: idea
+  sources:
+    - https://radio-t.com/p/2026/12/26/podcast-1044/
+  notes: Тема слушателей с +8 голосами к выпуску 1044; первоисточник найти. Связана с genai-code-vs-oss.
