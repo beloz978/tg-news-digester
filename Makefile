@@ -11,6 +11,8 @@ REVIEW_PORT ?= 8765
 NY_POSTS ?= data_career_is_back/ny2026/test-posts.py
 DAY ?=
 START_AT ?=
+# Recipes read these from the environment: pasted into the command, a quote in DAY could add --send.
+export DAY START_AT
 
 .DEFAULT_GOAL := help
 .PHONY: help run run-test test test-reader test-publisher test-preparer test-review test-ny ny-preview ny-test-send check-post read read-html read-json preview send preview-data-career post-data-career preview-improved post-improved review-browser review-terminal review-chat preview-creative export-reviewed
@@ -19,11 +21,11 @@ help: ## Show available operations
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_-]+:.*## / {printf "%-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 ny-preview: ## Preview New Year drafts offline (never sends): make ny-preview [DAY=30|31]
-	$(PYTHON) $(NY_POSTS) $(if $(DAY),"$(DAY)")
+	$(PYTHON) $(NY_POSTS) $${DAY:+"$$DAY"}
 
 ny-test-send: ## Trial-send one day to the private test channel after typing its ID: make ny-test-send DAY=30|31 [START_AT=N]
-	@test -n "$(DAY)" || { echo 'Set DAY=30 or DAY=31' >&2; exit 2; }
-	$(PYTHON) $(NY_POSTS) "$(DAY)" --send $(if $(START_AT),--start-at "$(START_AT)")
+	@test -n "$$DAY" || { echo 'Set DAY=30 or DAY=31' >&2; exit 2; }
+	$(PYTHON) $(NY_POSTS) "$$DAY" --send $${START_AT:+--start-at "$$START_AT"}
 
 run: ## Send the accepted draft to the configured test channel
 	$(PYTHON) tg-news-digester/run.py --cache "$(REVIEW_CACHE)" --send

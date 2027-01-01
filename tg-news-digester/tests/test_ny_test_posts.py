@@ -241,14 +241,22 @@ class NyTestPostsTests(unittest.TestCase):
         self.assertNotIn(TOKEN, out + err)
         self.assert_nothing_sent()
 
-    def test_make_preview_passes_day_as_one_argument(self):
-        # Dry run only: a regression must not reach a real .env or the network.
-        result = subprocess.run(["make", "-n", "ny-preview", "DAY=30 --send"], cwd=NY_DIR.parents[1],
+    def make_arguments(self, *args):
+        """What a make target would pass to the script; a stub replaces Python, so nothing real runs."""
+        stub = shlex.join([sys.executable, "-c", "import json, sys; print(json.dumps(sys.argv[2:]))"])
+        result = subprocess.run(["make", "-s", *args, f"PYTHON={stub}"], cwd=NY_DIR.parents[1],
                                 capture_output=True, encoding="utf-8")
         self.assertEqual(result.returncode, 0, result.stderr)
-        words = shlex.split(result.stdout)
-        self.assertIn("30 --send", words)
-        self.assertNotIn("--send", words)
+        return json.loads(result.stdout)
+
+    def test_make_passes_day_and_start_at_as_single_arguments(self):
+        self.assertEqual(self.make_arguments("ny-preview"), [])
+        for day in ("30", "30 --send", '30" --send "', "30' --send '", "30; echo --send", "`echo --send`"):
+            with self.subTest(day=day):
+                self.assertEqual(self.make_arguments("ny-preview", f"DAY={day}"), [day])
+                self.assertEqual(self.make_arguments("ny-test-send", f"DAY={day}"), [day, "--send"])
+                self.assertEqual(self.make_arguments("ny-test-send", "DAY=30", f"START_AT={day}"),
+                                 ["30", "--send", "--start-at", day])
 
 
 if __name__ == "__main__":
