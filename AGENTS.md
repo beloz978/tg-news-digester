@@ -27,3 +27,16 @@
   detect conflicting edits. Show the new text to the user. Do not mark it accepted
   unless the user has explicitly accepted that version; acceptance is not sending.
 - Browser, terminal and chat share the same cache. See `docs/editorial-review.md`.
+
+## Content plan in this chat
+
+- Idea registries: `content-planner/registry/<type>.yaml`; content types, statuses and
+  calendar rules: `content-planner/config/config.yaml`. Read `make plan-chat` before planning.
+- Compose the plan by editing `planned_for`, `status` and `notes` in the registries, then
+  run `make plan` until it reports no errors. Keep source URLs; do not invent sources or
+  statuses. Planning is not acceptance of a text and never sends anything.
+- Streams: `make stream-collect STREAM=<name>` lists new articles. Read the original before
+  drafting; list in the draft checklist every source that was not read in full.
+- Posts are also drafted in the user's ChatGPT chat. Sync it only when asked: read it in the
+  user's browser, save texts as new drafts, update the registries. Do not write in that chat
+  or put its link in the repository.

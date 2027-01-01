@@ -1,0 +1,46 @@
+# Контент-план: виды контента, статусы идей и правила календаря.
+# Реестр каждого вида — registry/<вид>.yaml. Новый вид = строка в types + такой файл.
+planner:
+  types:
+    digest: Дайджест — подборка ссылок и новостей с короткими авторскими комментариями
+    breakdown: Разбор — одна тема глубоко, с первоисточниками; часто серия из нескольких сообщений
+    post: Авторский пост — заметка, мнение, личный апдейт или поздравление
+    poll: Голосовалка — опрос с вариантами ответа
+    question: Вопрос к аудитории — перекличка или обсуждение в комментариях
+  statuses: [idea, drafting, ready, published]   # по порядку жизни идеи; отказались — удалить запись
+  published_status: published                    # не считается просроченной и не висит в «без даты»
+  horizon_weeks: 4                               # сколько недель показывать, начиная с текущей
+  min_per_week: 1                                # меньше публикаций в неделе — предупреждение
+  # Стрим — постоянная рубрика со своими источниками и своим реестром registry/<стрим>.yaml.
+  # type — вид контента; collect — откуда make stream-collect берёт кандидатов (вид сборщика: channel | radio_t).
+  streams:
+    data-ai-insights:
+      type: breakdown
+      title: Разбор статей из Data&AI Insights — с оригиналами и связанными источниками
+      sources: [https://t.me/data_ai_insights]
+      collect: {kind: channel, channel: data_ai_insights}
+    radio-t:
+      type: breakdown
+      title: Разбор статей из Радио-Т и чата подкаста — с оригиналами и связанными источниками
+      sources: [https://t.me/radio_t_podcast, https://t.me/radio_t_chat]
+      collect: {kind: radio_t}
+
+# Сборщик кандидатов для стримов: только публичные страницы, без входа в Telegram.
+collector:
+  state_dir: .state                # кэш прочитанного (в .gitignore): повторный запуск показывает только новое
+  timeout_seconds: 25
+  user_agent: content-planner/1.0
+  channel:
+    page_url: https://t.me/s/{channel}
+    older_url: https://t.me/s/{channel}?before={before}
+    post_url: https://t.me/{post}
+    max_pages: 3                   # сколько страниц по ~20 постов листать назад до уже прочитанного
+    retelling_host: telegra.ph     # страница-пересказ: настоящий источник — первая внешняя ссылка в ней
+  radio_t:
+    episodes_url: https://radio-t.com/site-api/last/{count}?categories=podcast
+    topics_url: https://radio-t.com/site-api/last/{count}?categories=prep
+    chat_log_url: https://chat.radio-t.com/logs/radio-t-{number}.html
+    votes_url: https://remark42.radio-t.com/api/v1/find?site=radiot&url={page}&sort=-score&format=plain
+    count: 3                       # сколько последних выпусков и страниц «Темы слушателей» смотреть
+    min_score: 4                   # минимум голосов за тему слушателя
+  skip_hosts: [t.me, radio-t.com, stream.radio-t.com, cdn.radio-t.com, chat.radio-t.com]

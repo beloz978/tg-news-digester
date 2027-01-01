@@ -12,6 +12,8 @@ Updated: 2026-11-24
 - **Done:** local Markdown draft length checker and tests.
 - **Done:** JSON-to-Telegram Bot API publisher with preview mode, full-series
   validation, explicit send flag, and manual resume option.
+- **Done:** idea registries per content type and an offline content plan calendar
+  (`make plan`, `make plan-chat`), article streams (`make stream-collect`). See `content-planner/README.md`.
 - **Missing:** automated ingestion, a shared candidate schema, automatic draft to
   JSON conversion, and Telegram Archive support.
 - **Audit verified:** preparer tests 3/3; publisher tests 10/10. One existing draft
@@ -56,6 +58,14 @@ Updated: 2026-11-24
       reject ambiguous mappings and missing posts.
 - [ ] Add fixture tests for duplicate IDs across chats, edits/deletions, malformed
       exports, and empty archives. Never place private exports or sessions in Git/cloud.
+
+### P2 — Content planning follow-ups
+
+- [ ] Author reviews the starter registry entries and statuses. They were extracted from
+      existing drafts; whether older items were published in the channel was not verified.
+- [ ] Decide whether the plan also needs an external surface (calendar, board, reminders)
+      and whether the YAML registries stay the source of truth.
+- [ ] Polls: the publisher sends text messages only. Add `sendPoll` support or keep polls manual.
 
 ### P2 — Improve send recovery if volume warrants it
 

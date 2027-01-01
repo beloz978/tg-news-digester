@@ -1,0 +1,46 @@
+# Разборы. Поля записи: id, title, status (обязательные); planned_for, sources, draft, notes.
+- id: dbt-v2
+  title: dbt v2 — что изменилось для инженера данных
+  status: ready
+  sources:
+    - https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2
+  draft: tg-news-digester/posts/dbt-v2-2026-10-27.json
+  notes: >-
+    Серия из 4 сообщений, снимок на 2026-10-27 — перед публикацией актуализировать.
+    Выходила ли серия в канале, по репозиторию не видно.
+
+- id: genai-code-vs-oss
+  title: GenAI-код vs Open Source — когда контрибьюция превращается в нагрузку
+  status: drafting
+  sources:
+    - https://t.me/pylounge/1107
+    - https://www.youtube.com/watch?v=JRMnoQvFfKU
+    - https://t.me/opensource_findings/995
+  draft: post-preparer/drafts/2026-10-28-genai-code-vs-oss/v2.md
+  notes: v2 проходит лимит 4096; список Соболева — в первом комментарии; в черновике открыт чек-лист проверки фактов.
+
+- id: airflow-task-loops
+  title: Airflow 3.4 и Task Loops — циклы в DAG на практике
+  status: idea
+  sources:
+    - https://airflow.apache.org/blog/airflow-3.4.0/
+  notes: Из списка «поковырять на каникулах» (итоги года, сообщение 3).
+
+- id: dbt-fusion-local-checks
+  title: dbt v2 и Fusion на большом проекте — сколько ошибок в SQL ловится локально
+  status: idea
+  sources:
+    - https://docs.getdbt.com/blog/dbt-v2-is-ga
+  notes: Из списка «поковырять на каникулах» (итоги года, сообщение 3).
+
+- id: duckdb-2
+  title: DuckDB 2.0 — асинхронный ввод-вывод, VARIANT и Agent Mode
+  status: idea
+  sources:
+    - https://duckdb.org/2026/10/21/announcing-duckdb-200
+  notes: Из списка «поковырять на каникулах» (итоги года, сообщение 3).
+
+- id: agent-data-impact
+  title: Заметит ли агент сам, что после его JOIN выручка удвоилась
+  status: idea
+  notes: Прикладной вопрос про Semantic Layer, Data Contracts и Data Observability (итоги года, сообщение 3).

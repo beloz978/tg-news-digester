@@ -14,6 +14,8 @@ editor now supports human review and optional AI revisions via Codex CLI.
 | Editorial review | `tg-news-digester/review.py`, `review_server.py` | Shared YAML pre-cache → browser/terminal/chat review loop → accepted publisher JSON |
 | Publishing | `tg-news-digester/publish.py` | JSON object with an HTML `messages` array → terminal preview by default; Telegram Bot API only with explicit `--send` |
 | Editorial material | `post-preparer/drafts/`, `tg-news-digester/posts/` | Human-edited Markdown and a separately maintained JSON/Markdown release |
+| Stream candidates | `content-planner/scripts/collect_stream.py` | Public channel, podcast and chat-log pages → new article links with originals; cached in `content-planner/.state/`, no login |
+| Content planning | `content-planner/scripts/content_plan.py` | YAML idea registries per content type and stream → validated plan calendar with warnings; reads no drafts and never publishes |
 
 The draft checker reads `post-preparer/config/config.yaml` and requires PyYAML.
 Its tests use pytest. The publisher uses Python 3.10+ standard library; its unittest

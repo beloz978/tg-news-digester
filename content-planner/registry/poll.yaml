@@ -1,0 +1,13 @@
+# Голосовалки. Поля записи: id, title, status (обязательные); planned_for, sources, draft, notes.
+# publish.py отправляет только текстовые сообщения — опрос создаётся в Telegram вручную.
+- id: poll-coding-agents
+  title: Кто на чём сидит — Codex, Cursor, Windsurf, Antigravity, Kiro или IDE и терминал
+  status: idea
+  notes: Обещана в итогах года (сообщение 4) — «На каникулах устроим опрос».
+
+- id: poll-silence-after-applications
+  title: Тишина после откликов — у вас так же
+  status: idea
+  sources:
+    - https://t.me/data_career_backstage/297
+  notes: Из вопроса в посте 297 к тем, кто по обе стороны найма.
