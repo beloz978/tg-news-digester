@@ -6,7 +6,7 @@ import sys
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-root = Path(__file__).resolve().parent.parent
+root = Path(__file__).resolve().parents[2]  # .ai/.tmp/<file> -> repository root
 sys.path.insert(0, str(root / "tg-news-digester"))
 from run import local_settings
 
