@@ -244,7 +244,8 @@ class NyTestPostsTests(unittest.TestCase):
     def make_arguments(self, *args):
         """What a make target would pass to the script; a stub replaces Python, so nothing real runs."""
         stub = shlex.join([sys.executable, "-c", "import json, sys; print(json.dumps(sys.argv[2:]))"])
-        result = subprocess.run(["make", "-s", *args, f"PYTHON={stub}"], cwd=NY_DIR.parents[1],
+        # Empty values first: `make test DAY=30` would otherwise hand its own DAY down to this make.
+        result = subprocess.run(["make", "-s", "DAY=", "START_AT=", *args, f"PYTHON={stub}"], cwd=NY_DIR.parents[1],
                                 capture_output=True, encoding="utf-8")
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout)
