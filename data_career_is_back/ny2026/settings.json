@@ -1,0 +1,10 @@
+{
+  "get_chat_url": "https://api.telegram.org/bot{token}/getChat",
+  "get_chat_timeout_seconds": 15,
+  "send_delay_seconds": 1.2,
+  "channel_id_pattern": "-100[0-9]+",
+  "parts": {
+    "30": {"bundle": "2026-12-30.json", "messages": 4},
+    "31": {"bundle": "2026-12-31.json", "messages": 1}
+  }
+}

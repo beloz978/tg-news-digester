@@ -32,7 +32,7 @@ tg-news-digester-dbt-v2.zip
 
 ## Phase 1 — Repository audit / minimal integration planning
 
-Inspect existing source files and tests (not only the tree): root README, `../post-preparer/Justfile`, config, validation script/tests, nested `tg-news-digester/README.md`, `publish.py` and tests, root Telegram scripts/prompt, and any `.agents/skills` / `AGENTS.md` / `.AI/prompts`. Inventory scripts, dependencies, I/O formats, publishing side effects, destination channels, test commands and active branches. Observe *actual* code before judging.
+Inspect existing source files and tests (not only the tree): root README, `../../post-preparer/Justfile`, config, validation script/tests, nested `tg-news-digester/README.md`, `publish.py` and tests, root Telegram scripts/prompt, and any `.agents/skills` / `AGENTS.md` / `.AI/prompts`. Inventory scripts, dependencies, I/O formats, publishing side effects, destination channels, test commands and active branches. Observe *actual* code before judging.
 
 Propose a minimal integration plan for two existing independent needs:
 - Public URL → single Telegram post → Markdown with original inline hyperlinks → optional macOS rich clipboard (`tgpost`).
@@ -43,7 +43,7 @@ Identify overlaps, avoid duplicate ingestion and avoid unrelated refactors. Keep
 ## Phase 2 — Publication preflight (read-only until explicit user approval)
 
 - `git status -sb; git remote -v; git branch -avv; git log -5 --oneline`; inspect `git diff` and staged diff.
-- `git check-ignore -v .archive/verify`; `git ls-files .archive` must be empty; check whether `../tg-news-digester-dbt-v2.zip`, drafts, JSON posts and configuration are suitable for versioning. Do not blanket-ignore public test fixtures or intentionally tracked content.
+- `git check-ignore -v .archive/verify`; `git ls-files .archive` must be empty; check whether `../../tg-news-digester-dbt-v2.zip`, drafts, JSON posts and configuration are suitable for versioning. Do not blanket-ignore public test fixtures or intentionally tracked content.
 - Review `git status --short --untracked-files=all`, `.gitignore`, ignored/unignored secret candidates (`.env*`, `*.session`, `*.session-journal`, token caches, private exports, SQLite DB, auth credentials), large or binary files, and all tracked file history.
 - Recommend installing `gitleaks` on macOS (`brew install gitleaks`); run `gitleaks git --redact .` on history and scan intended new content as well (e.g. using a clean exported staging tree). Treat findings as blockers until reviewed; never print secret values or disable checks to make a push pass.
 - Check `gh --version`, `gh auth status`, `gh api user --jq .login` and `gh repo list` for potential name collisions. **Do not infer the GitHub owner from the local directory `@beloz978`.** Ask if intended owner differs from authenticated CLI account.
