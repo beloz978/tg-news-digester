@@ -1,8 +1,8 @@
 # Временные диагностические утилиты
 
 ```sh
-make -f .tmp/Makefile help
-make -f .tmp/Makefile telegram-updates
+make -f .ai/.tmp/Makefile help
+make -f .ai/.tmp/Makefile telegram-updates
 ```
 
 `telegram-updates` читает токен из `../../tg-news-digester/.env` и запрашивает
