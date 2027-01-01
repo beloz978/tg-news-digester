@@ -11,7 +11,9 @@ REVIEW_PORT ?= 8765
 NY_POSTS ?= data_career_is_back/ny2026/test-posts.py
 DAY ?=
 START_AT ?=
-# Recipes read these from the environment: pasted into the command, a quote in DAY could add --send.
+# Recipes read these from the environment, literally: neither Make nor the shell parses a value, so it cannot add --send.
+override DAY := $(value DAY)
+override START_AT := $(value START_AT)
 export DAY START_AT
 
 .DEFAULT_GOAL := help

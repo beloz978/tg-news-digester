@@ -251,7 +251,8 @@ class NyTestPostsTests(unittest.TestCase):
 
     def test_make_passes_day_and_start_at_as_single_arguments(self):
         self.assertEqual(self.make_arguments("ny-preview"), [])
-        for day in ("30", "30 --send", '30" --send "', "30' --send '", "30; echo --send", "`echo --send`"):
+        for day in ("30", "30 --send", '30" --send "', "30' --send '", "30; echo --send", "`echo --send`",
+                    "$(shell echo --send)"):
             with self.subTest(day=day):
                 self.assertEqual(self.make_arguments("ny-preview", f"DAY={day}"), [day])
                 self.assertEqual(self.make_arguments("ny-test-send", f"DAY={day}"), [day, "--send"])
