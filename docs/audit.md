@@ -17,7 +17,7 @@ publication was part of the audit.
   prompts under `.AI/prompts/`; that directory is absent in the audited checkout.
   Related prompts currently exist at repository root. Generator scripts are not
   implementations of the proposed tools.
-- `tg-news-digester-dbt-v2.zip` contains another copy of the publisher and release
+- `tg-news-digester-dbt-v2.zip` (moved to `.stashed/.backups/` on 2027-01-01) contains another copy of the publisher and release
   files, so it may drift from the working tree.
 - Working tree has a deleted tracked draft plus numerous untracked project files.
   Review this state before any staging, commit, or remote operation.
